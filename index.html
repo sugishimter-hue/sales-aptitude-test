@@ -198,7 +198,7 @@ body { font-family:'Noto Sans KR',sans-serif; background:#0a0a1a; color:#fff; mi
       </div>
     </div>
 
-    <button class="cta-btn" onclick="go('infoForm')">🚀 지금 무료로 내 적성 확인하기</button>
+    <button class="cta-btn" onclick="startQuizDirect()">🚀 지금 무료로 내 적성 확인하기</button>
     <p style="font-size:13px;color:#f59e0b;margin-top:10px;font-weight:600;position:relative;z-index:1">
       ⏰ 오늘 응시자에 한해 1:1 전문 컨설턴트 무료 상담 제공
     </p>
@@ -213,30 +213,19 @@ body { font-family:'Noto Sans KR',sans-serif; background:#0a0a1a; color:#fff; mi
 <!-- ══ INFO FORM ══ -->
 <div id="infoForm" class="section">
   <div class="form-wrap">
-    <p style="font-size:12px;color:#6366f1;font-weight:700;margin-bottom:8px">STEP 1 / 3 — 기본 정보 입력</p>
-    <h2 class="form-title">먼저 간단한 정보를 입력해 주세요</h2>
-    <p class="form-sub">입력하신 정보는 AI 정밀 리포트 생성 및 맞춤 상담에만 활용됩니다</p>
+    <p style="font-size:12px;color:#6366f1;font-weight:700;margin-bottom:8px">STEP 2 / 3 — 결과 확인을 위한 정보 입력</p>
+    <h2 class="form-title">거의 다 왔어요! 🎉</h2>
+    <p class="form-sub">AI 분석 결과지를 받으실 정보를 입력해 주세요<br>입력하신 정보는 상담 목적으로만 활용됩니다</p>
     <div class="field"><label>이름 *</label><input type="text" id="f_name" placeholder="홍길동"></div>
-    <div class="field"><label>성별 *</label>
-      <select id="f_gender"><option value="">선택하세요</option><option>남성</option><option>여성</option></select>
-    </div>
-    <div class="field"><label>생년월일 * (예: 19970404)</label><input type="text" id="f_birth" placeholder="19970404" maxlength="8"></div>
+    <div class="field"><label>나이 *</label><input type="number" id="f_age" placeholder="예: 32" min="18" max="70"></div>
     <div class="field"><label>연락처 * (숫자만)</label><input type="text" id="f_phone" placeholder="01012345678" maxlength="11"></div>
-    <div class="field"><label>사는 지역 *</label>
-      <select id="f_region"><option value="">선택하세요</option>
-        <option>서울</option><option>경기</option><option>인천</option><option>부산</option>
-        <option>대구</option><option>광주</option><option>대전</option><option>울산</option>
-        <option>세종</option><option>강원</option><option>충북</option><option>충남</option>
-        <option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option>
-      </select>
-    </div>
     <!-- 개인정보 수집 동의 -->
     <div style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 16px;margin-bottom:14px">
       <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
         <input type="checkbox" id="f_agree" style="margin-top:3px;width:16px;height:16px;accent-color:#6366f1;flex-shrink:0">
         <span style="font-size:12px;color:#94a3b8;line-height:1.7">
           <strong style="color:#e2e8f0">[필수] 개인정보 수집·이용 동의</strong><br>
-          수집 항목: 이름, 성별, 생년월일, 연락처, 지역<br>
+          수집 항목: 이름, 나이, 연락처<br>
           수집 목적: 세일즈 직무 적성 진단 및 취업 상담 연결<br>
           보유 기간: 상담 완료 후 6개월<br>
           <button type="button" onclick="showModal('privacy')" style="background:none;border:none;color:#6366f1;font-size:12px;cursor:pointer;padding:0;text-decoration:underline">개인정보처리방침 전문 보기</button>
@@ -245,7 +234,7 @@ body { font-family:'Noto Sans KR',sans-serif; background:#0a0a1a; color:#fff; mi
         </span>
       </label>
     </div>
-    <button class="next-btn" onclick="startQuiz()">다음 — 적성검사 시작 →</button>
+    <button class="next-btn" onclick="submitInfoAndShow()">🔍 AI 분석 결과 확인하기</button>
     <p class="privacy-note">🔒 입력하신 정보는 취업 상담 목적으로만 사용됩니다<br>제3자 제공 없이 채용 상담 목적으로만 활용됩니다</p>
   </div>
 </div>
@@ -254,7 +243,7 @@ body { font-family:'Noto Sans KR',sans-serif; background:#0a0a1a; color:#fff; mi
 <div id="quiz" class="section">
   <div class="quiz-wrap">
     <div class="progress-bar-wrap"><div class="progress-bar" id="progBar" style="width:10%"></div></div>
-    <div id="qNum" class="q-num">STEP 2 / 3 — 질문 1 / 10</div>
+    <div id="qNum" class="q-num">STEP 1 / 3 — 질문 1 / 10</div>
     <div id="qText" class="q-text"></div>
     <div id="opts" class="options"></div>
   </div>
@@ -269,8 +258,8 @@ body { font-family:'Noto Sans KR',sans-serif; background:#0a0a1a; color:#fff; mi
       <hr class="divider">
       <div class="meta-row">
         <div class="meta-item">수신인: <strong id="r_name">—</strong></div>
-        <div class="meta-item">생년월일: <strong id="r_birth">—</strong> | 성별: <strong id="r_gender">—</strong></div>
-        <div class="meta-item">지역: <strong id="r_region">—</strong></div>
+        <div class="meta-item">나이: <strong id="r_birth">—</strong></div>
+        <div class="meta-item" style="display:none">성별: <strong id="r_gender">—</strong> | 지역: <strong id="r_region">—</strong></div>
         <div class="meta-item">진단일: <strong id="r_date">—</strong></div>
         <div class="meta-item">분석가: <strong>AI HR Consultant Jenny</strong></div>
       </div>
@@ -669,27 +658,38 @@ function closeModal(){
   document.body.style.overflow='';
 }
 
-function startQuiz(){
-  const name=document.getElementById('f_name').value.trim();
-  const gender=document.getElementById('f_gender').value;
-  const birth=document.getElementById('f_birth').value.trim();
-  const phone=document.getElementById('f_phone').value.trim();
-  const region=document.getElementById('f_region').value;
-  const agree=document.getElementById('f_agree')?.checked;
-  if(!name||!gender||!birth||!phone||!region){alert('모든 항목을 입력해 주세요');return;}
-  if(!agree){alert('개인정보 수집·이용에 동의해 주세요');return;}
-  if(!/^\d{8}$/.test(birth)){alert('생년월일은 8자리 숫자로 입력해 주세요 (예: 19970404)');return;}
-  if(!/^\d{10,11}$/.test(phone)){alert('연락처는 숫자만 10~11자리로 입력해 주세요');return;}
-  userInfo={name,gender,birth,phone,region,time:new Date().toLocaleString('ko-KR')};
+// ── 랜딩에서 바로 퀴즈 시작 ──
+function startQuizDirect(){
   traits={ambition:0,sociability:0,resilience:0,independence:0,execution:0};
-  answers=[];curQ=0;
+  answers=[];curQ=0;userInfo={};
   renderQ();go('quiz');
+}
+
+// ── 퀴즈 완료 후 정보 입력 → 결과 ──
+function submitInfoAndShow(){
+  const name=document.getElementById('f_name').value.trim();
+  const age=document.getElementById('f_age').value.trim();
+  const phone=document.getElementById('f_phone').value.trim();
+  const agree=document.getElementById('f_agree')?.checked;
+  if(!name){alert('이름을 입력해 주세요');return;}
+  if(!age||isNaN(age)||parseInt(age)<18||parseInt(age)>70){alert('나이를 올바르게 입력해 주세요 (18~70세)');return;}
+  if(!phone){alert('연락처를 입력해 주세요');return;}
+  if(!agree){alert('개인정보 수집·이용에 동의해 주세요');return;}
+  if(!/^\d{10,11}$/.test(phone)){alert('연락처는 숫자만 10~11자리로 입력해 주세요');return;}
+  const birthYear=new Date().getFullYear()-parseInt(age);
+  userInfo={name,age:parseInt(age),birth:birthYear+'0101',gender:'',phone,region:'',time:new Date().toLocaleString('ko-KR')};
+  showResult();
+}
+
+// ── (구 방식) startQuiz — 하위 호환용 ──
+function startQuiz(){
+  startQuizDirect();
 }
 
 function renderQ(){
   const q=questions[curQ];
   document.getElementById('progBar').style.width=((curQ+1)/10*100)+'%';
-  document.getElementById('qNum').textContent=`STEP 2 / 3 — 질문 ${curQ+1} / 10`;
+  document.getElementById('qNum').textContent=`STEP 1 / 3 — 질문 ${curQ+1} / 10`;
   document.getElementById('qText').textContent=q.text;
   const opts=document.getElementById('opts'); opts.innerHTML='';
   q.opts.forEach((o,i)=>{
@@ -705,13 +705,13 @@ function selectOpt(idx,scores){
   setTimeout(()=>{
     Object.entries(scores).forEach(([k,v])=>traits[k]+=v);
     answers.push(idx); curQ++;
-    if(curQ<10) renderQ(); else showResult();
+    if(curQ<10) renderQ(); else go('infoForm');
   },300);
 }
 
 function showResult(){
   go('result');
-  const name=userInfo.name, age=calcAge(userInfo.birth);
+  const name=userInfo.name, age=userInfo.age||calcAge(userInfo.birth)||0;
   let totalPct=0;
   Object.entries(traits).forEach(([k,v])=>{ totalPct+=(v/maxPossible[k])*100/5; });
   const score=Math.min(100,Math.round(totalPct));
@@ -727,9 +727,9 @@ function showResult(){
 
   // 메타
   document.getElementById('r_name').textContent=`${name} 님 (${age}세)`;
-  document.getElementById('r_birth').textContent=userInfo.birth;
-  document.getElementById('r_gender').textContent=userInfo.gender;
-  document.getElementById('r_region').textContent=userInfo.region;
+  document.getElementById('r_birth').textContent=`${age}세`;
+  document.getElementById('r_gender').textContent=userInfo.gender||'—';
+  document.getElementById('r_region').textContent=userInfo.region||'—';
   document.getElementById('r_date').textContent=new Date().toLocaleDateString('ko-KR');
 
   // ── 아키타입 매칭 계산 ──
